@@ -1,9 +1,10 @@
 //importar o Model
-import Aluno from '../models/aluno.js'
+import categoria from '../models/categoria.js'
+import Categoria from '../models/categoria.js'
 
-export default class AlunoController{
+export default class CategoriaController{
 
-    constructor(caminhoBase='aluno/'){
+    constructor(caminhoBase='categoria/'){ // <-- minúsculo!
         this.caminhoBase = caminhoBase
     
         this.openAdd = async(req, res)=>{
@@ -12,22 +13,21 @@ export default class AlunoController{
         this.add = async(req, res)=>{
             //cria o Aluno
            
-            await Aluno.create({
+            await Categoria.create({
                 nome: req.body.nome,
-                matricula:req.body.matricula
             });
             res.redirect('/'+caminhoBase + 'add');
         }
         this.list = async(req, res)=>{
-            const resultado = await Aluno.find({})
-            res.render(caminhoBase + 'lst', {Alunos:resultado})
+            const resultado = await Categoria.find({})
+            res.render(caminhoBase + 'lst', {Categoria:resultado})
         }
         this.find = async(req, res)=>{
             const filtro = req.body.filtro;
             const resultado = await 
-            Aluno.find({ nome: { $regex: filtro,
+            Categoria.find({ nome: { $regex: filtro,
                 $options: "i" }})
-            res.render(caminhoBase + 'lst', {Alunos:resultado})
+            res.render(caminhoBase + 'lst', {Categoria:resultado})
         }
 
      
@@ -36,21 +36,21 @@ export default class AlunoController{
             //passar quem eu quero editar
             const id = req.params.id
             console.log(id)
-            const aluno = await Aluno.findById(id) 
-            console.log(aluno)
+            const categoria = await Categoria.findById(id) 
+            console.log(categoria)
             res.render(caminhoBase + "edt", 
-                {Aluno:aluno})
+                {Categoria:categoria})
         }
 
 
         this.edt = async(req, res)=>{
-        await Aluno.findByIdAndUpdate(req.params.id, req.body)
+        await Categoria.findByIdAndUpdate(req.params.id, req.body)
         res.redirect('/'+caminhoBase + 'lst');
         
         }
 
          this.del = async(req, res)=>{
-        await Aluno.findByIdAndDelete(req.params.id)
+        await Categoria.findByIdAndDelete(req.params.id)
         res.redirect('/'+caminhoBase + 'lst');
         
         }

@@ -1,5 +1,5 @@
 <%-include('../cabecalho.ejs')%>
-    <h1>Alunos</h1>
+    <h1>Categorias</h1>
     <div>
         <form action="
         " method="post">
@@ -8,21 +8,21 @@
          <button type="submit">Pesquisar</button>
     </form>
     </div>
-    <a href="/aluno/add">+ Aluno</a>
+    <a href="/categoria/add"> Adicionar Categoria</a>
     <table>
         <tr>
             <td>Nome</td>
-            <td>Matrícula</td>
             <td>Ações</td>
         </tr>
       
-        <%for (const {id, nome, matricula} of Alunos) {%>
-        <tr>
-            <td><%=nome%></td>
-            <td><%=matricula%></td>
-            <td><a href="/aluno/edt/<%=id%>">Editar</a>
-            <a href="/aluno/del/<%=id%>">Excluir</a></td>
-        </tr>
-        <%}%>
+        <% for (const {_id, nome} of Categoria) { %>
+<tr>
+    <td><%= nome %></td>
+    <td>
+        <a href="/categoria/edt/<%= _id %>">Editar</a>
+        <a href="/categoria/del/<%= _id %>">Excluir</a>
+    </td>
+</tr>
+<% } %>
     </table>
  <%-include('../rodape.ejs')%>

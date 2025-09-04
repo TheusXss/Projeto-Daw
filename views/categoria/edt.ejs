@@ -1,20 +1,16 @@
 <%-include('../cabecalho.ejs')%>
-<h1>Editar Aluno</h1>
+<h1>Editar Categoria</h1>
 <div>
-<a href="/aluno/lst">Listar</a>
+<a href="/categoria/lst">Listar</a>
 </div>
 <div>
     <form  method="post">
        
         <input type="hidden" name="id" 
-        value="<%=Aluno.id%>"><br>
+        value="<%=Categoria.id%>"><br>
         <label>Nome:</label>
         <input type="text" name="nome" 
-        value="<%=Aluno.nome%>"><br>
-         <label>Matrícula:</label>
-        <input type="text" name="matricula"
-        value="<%=Aluno.matricula%>"
-        ><br>
+        value="<%=Categoria.nome%>"><br>
         <button type="submit">Cadastrar</button>
         
     </form>
